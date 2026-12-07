@@ -1,11 +1,23 @@
 # Product objectives
 
-| Objective | How to check it |
-|---|---|
-| Complete a task without leaving Sublime | Generate text, edit a selection, or ask a question from the command palette. |
-| Give users control over their context and output | Verify that each command reads its documented selection or buffer context and writes only to its expected destination. |
-| Keep the editor usable while a request runs | Start overlapping requests and cancel one. Verify that other work continues and the cancelled result does not apply. |
-| Make configuration recoverable | Load malformed settings, open **GAI: Settings**, correct the file, and verify that normal commands return. |
-| Support configurable providers | Select a configured model preset and verify its endpoint, model, and enabled tools. Enable a supported catalog in one window and verify that its model choices stay scoped to that window. |
-| Preserve control over generated output | Try a whole-buffer edit, multiple independent selections, and a sampled response. Verify that replacements affect the intended region and edited generated text is protected. |
-| Make installation and upgrades verifiable | Install the tagged archive through a supported route, verify the version and library requirements, and check that upgrades reload GAI and show the release notes. |
+These objectives describe outcomes supported by the v1.2.1 implementation.
+Each check is an observable scenario. The linked feature records provide
+acceptance criteria and source evidence.
+
+| ID | Objective | How to check it |
+|---|---|---|
+| O-01 | Draft and revise text with deliberate control over input and placement. | Compare selection, mixed-region, caret, and whole-buffer cases. Verify the expected insertion, replacement, or append and check Undo for a whole-buffer edit. [Writing and prompt input](../features/F001-editor-workflows.md) |
+| O-02 | Reuse prompts while keeping control of what is submitted. | Recall and change a long instruction. Verify preview behavior, plain Enter-to-submit behavior, and independent window or buffer histories. [Writing and prompt input](../features/F001-editor-workflows.md) |
+| O-03 | Understand a buffer without modifying it. | Ask about several highlighted regions, follow up from another buffer, switch models, hide and restore the transcript, then explicitly close it. Confirm the source text and recent-question history remain intact. [Ask conversations](../features/F003-ask-conversations.md) |
+| O-04 | Keep the editor responsive and protect edits during background work. | Start overlapping requests across selections and buffers, edit surrounding text, and cancel one while its result is ready. Confirm independent requests finish and the cancelled result is discarded. [Concurrent requests and cancellation](../features/F004-request-controls.md) |
+| O-05 | Make connection and model choice predictable. | Pin a model for a window and another for a buffer, then unset them in turn. Check clone behavior and restoration after restart. Enable and refresh a discovery connection in only one window and verify usable fallback to its cached catalog if refresh fails. [Provider profiles and model selection](../features/F002-model-and-tool-selection.md) |
+| O-06 | Give users control over thinking and answer format. | Set a supported model's thinking level and restore the default. Check the next eligible response's settings and logs. Request structured output and verify that a failed template leaves usable raw output. [Provider profiles and model selection](../features/F002-model-and-tool-selection.md) · [Output formatting and diagnostics](../features/F008-output-formatting-and-diagnostics.md) |
+| O-07 | Let users compare alternatives without sacrificing their work. | Enable sampling for one buffer, change its count, and choose or cycle through responses. Edit a generated span manually and verify a later switch leaves it intact. [Multiple responses](../features/F005-multiple-responses.md) |
+| O-08 | Extend model interactions through explicitly configured tools. | Advertise one HTTP function and one MCP tool. Verify ordered execution, matching results, and a final answer. Check that an unadvertised tool stays unavailable and an unavailable server leaves other routes usable. [HTTP and MCP tool execution](../features/F006-tool-execution.md) |
+| O-09 | Keep everyday setup and customization recoverable. | Start with malformed settings, read the console, fix the file, and verify the palette recovers. Enable a custom shortcut, cancel a change to a differing keymap, then confirm and check the backup. Toggle status visibility and test full suppression. [Settings recovery, keybindings, and status](../features/F007-settings-and-editor-integration.md) |
+| O-10 | Make behavior diagnosable and data use understandable. | Trace model and tool requests using the status and console or file logs. Confirm readable reasoning stays out of inserted text, a failed request preserves the target, and the caches do not contain provider credentials. [Output formatting and diagnostics](../features/F008-output-formatting-and-diagnostics.md) · [Data handling requirements](../requirements/non-functional.md#data-handling-and-diagnostics) |
+| O-11 | Make installation and upgrades verifiable. | Install the archive through a supported route. Check the host and dependencies, displayed version and release notes, preserved user settings, and cleanup during a package reload. [Installation, upgrades, and release delivery](../features/F009-installation-and-release-delivery.md) |
+| O-12 | Publish a verifiable package with clear source and artifact versions. | Build the tagged archive, select it independently for Pages, and inspect the preview. Verify the site and both manifests use the intended release, with the exact archive checksum in the custom repository manifest. [Installation, upgrades, and release delivery](../features/F009-installation-and-release-delivery.md) |
+
+Automated evidence and checks that still require a native editor or compatible
+provider are listed in the [non-functional requirements](../requirements/non-functional.md).

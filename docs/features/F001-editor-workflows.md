@@ -1,26 +1,38 @@
-# F001 — Editor generation, editing, and Ask
+# F001 — Writing and prompt input
 
-**Status** · Implemented in the v1.2.1 baseline.
+**Status** · Implemented in v1.2.1.
 
-GAI exposes Generate, Edit, Instruct, Combined Edit, and Ask. Commands use the
-user's selection or buffer according to the workflow. Ask keeps the conversation
-in a separate panel, where it can be collapsed and restored.
+GAI offers four writing commands that differ in what they send and where they
+place an answer. Use [Ask](F003-ask-conversations.md) to discuss the text in a
+separate panel.
+
+| Command | Context | Result |
+|---|---|---|
+| **GAI: Generate text** | Each non-empty selection, or one whole-buffer snapshot when all selections are empty. Mixed selections and carets are rejected. | Appends below each selection by default, replaces it if configured, or inserts at each caret when all are empty. |
+| **GAI: Edit ...** | Each non-empty selection plus one shared instruction. With only carets, the whole buffer is one target. Mixed selections and carets are rejected. | Replaces each target by default, or preserves the source with `keep_prompt_text`. Whole-buffer replacement is one undoable edit. |
+| **GAI: Instruct ...** | Each selection or caret with the instruction. With only carets, the whole buffer supplies context. In a mixed batch, empty carets do not get whole-buffer context. | Appends below a selection with a blank-line separator or inserts directly at a caret. |
+| **GAI: Combined Edit ...** | Non-empty selections joined in buffer order with blank lines. A final empty caret can serve as the output point. Earlier empty regions are rejected. | Appends one answer after the last region and preserves the selected and intervening text. |
 
 ## Acceptance criteria
 
-- Independent Edit selections each receive a replacement. Combined Edit sends
-  one prompt using the collected selections and appends one answer.
-- Generate and Instruct can run concurrent requests and insert each result at
-  its intended region. With only empty carets they use whole-buffer context.
-  Edit with empty carets targets the entire buffer once. A cancelled request
-  leaves its target unchanged.
-- When Multi Generation is active, users can choose or cycle through the
-  available responses from supported commands.
-- Ask leaves the source untouched. Collapsing retains the conversation.
-  Explicitly closing it discards the conversation and cancels a pending answer.
-- Recall recent prompts within their window or buffer scope and edit the
-  recalled text before submitting.
+- A writing batch resolves one profile and takes its input snapshots before any
+  output is applied. Verify the documented result when independent responses
+  finish in a different order. See [request controls](F004-request-controls.md)
+  and [response alternatives](F005-multiple-responses.md).
+- Edit and Combined Edit share a window's recent instructions. Instruct has a
+  separate list. Each holds at most nine unique submitted prompts. Arrow keys
+  and Tab navigate, moving up past the first prompt restores the draft, and
+  Enter submits the edited text. A long prompt has a three-line preview and
+  submits in full.
+- Palette selections can be accepted or cancelled. The optional keymap adds
+  Page Up/Down navigation with a configurable page size of 1–100 (default 10).
+- Write, Complete, and Whiten remain registered for command calls and have
+  their own settings sections. The shipped palette displays the four writing
+  commands in the table.
 
-Related [editor command](../requirements/functional.md#editor-commands-and-prompt-input),
-[Ask and task](../requirements/functional.md#ask-conversations-and-task-controls),
-and [multiple response requirements](../requirements/functional.md#multiple-responses-and-keybindings).
+[Editor command requirements](../requirements/functional.md#editor-commands-and-prompt-input)
+· FR-001, FR-002, FR-009, FR-010, FR-011, FR-012, FR-013, FR-014.
+
+**Implementation evidence.** GAI source `gai/core.py`, `gai/generators.py`,
+`gai/instruction.py`, and `gai/quick_panel.py`. See the source tests for buffer
+context, multiple selections, Instruct, history, and preview.

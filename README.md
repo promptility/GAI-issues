@@ -17,7 +17,7 @@ implementation baseline.
 | [Roadmap](ROADMAP.md) | Reserved for future plans |
 | [Product overview](docs/product/overview.md), [objectives](docs/product/objectives.md), and [use cases](docs/product/use-cases.md) | Product goals and workflows |
 | [Functional requirements](docs/requirements/functional.md) and [non-functional requirements](docs/requirements/non-functional.md) | Expected behavior and quality criteria |
-| [F001 Editor workflows](docs/features/F001-editor-workflows.md) and [F002 Model and tool selection](docs/features/F002-model-and-tool-selection.md) | Implemented capabilities and acceptance criteria |
+| [Feature catalog](docs/product/overview.md#feature-catalog) | Implemented capabilities, acceptance criteria, and source evidence |
 | [v1.2.1 release record](docs/releases/v1.2.1.md) | Implementation baseline |
 
 ## Propose a product change
