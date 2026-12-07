@@ -9,5 +9,5 @@
 | NFR-005 | Verify release archives and publish the expected checksum and version with the custom repository manifest. | Compare the metadata and SHA-256 to the downloaded archive. |
 | NFR-006 | Send command context and tool results only as required for the configured interaction. | Review data flow for the provider and enabled tools. GAI uses the selected text or documented buffer context and does not scan project files automatically. |
 
-Windows compatibility measures are implemented. Native Windows validation is
-still open in the [roadmap](../../ROADMAP.md).
+GAI includes Windows compatibility measures. Native Windows behavior remains
+untested.
