@@ -19,7 +19,3 @@ code, link a separate source PR with the implementation and its tests.
 
 Mark proposed work as implemented once the implementation is verified. Record
 the released version and link the source or public artifact when available.
-
-The forms in `.github/ISSUE_TEMPLATE/` at the repository root are the copies
-GitHub reads. When editing them, update the matching files under
-`product-planning/.github/ISSUE_TEMPLATE/` in the same PR.
