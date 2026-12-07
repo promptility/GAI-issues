@@ -18,7 +18,7 @@ implementation baseline.
 | [Product overview](docs/product/overview.md), [objectives](docs/product/objectives.md), and [use cases](docs/product/use-cases.md) | Product goals and workflows |
 | [Functional requirements](docs/requirements/functional.md) and [non-functional requirements](docs/requirements/non-functional.md) | Expected behavior and quality criteria |
 | [Feature catalog](docs/product/overview.md#feature-catalog) | Implemented capabilities, acceptance criteria, and source evidence |
-| [v1.2.1 release record](docs/releases/v1.2.1.md) | Implementation baseline |
+| [Release history](docs/releases/README.md) | Implemented scope and changes for each tagged version |
 
 ## Propose a product change
 
