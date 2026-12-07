@@ -1,20 +1,72 @@
 # Scope
 
-## Implemented in v1.2.1
+This scope describes GAI v1.2.1 (source commit `a6e700e`). It covers what the
+Sublime Text plugin and its distribution tooling currently implement. See the
+[functional requirements](docs/requirements/functional.md) for observable
+behavior and the [non-functional requirements](docs/requirements/non-functional.md)
+for verification, compatibility, and operational constraints.
 
-- Sublime Text commands for generation, editing, instruction-based insertion,
-  combined editing, and asking questions in a panel.
-- OpenAI-compatible Chat Completions providers, configurable model presets,
-  buffer and window model choices, and model-dependent thinking settings.
-- Optional HTTP endpoint tools and MCP tools, including stdio and Streamable
-  HTTP servers through a separate Python environment.
-- Concurrent requests, cancellation, alternative response sampling, status
-  feedback, optional keybindings, and recovery from malformed GAI settings.
-- Direct archive installation and Package Control repository manifests.
+## Editor workflows
+
+- **Generate, Edit, Instruct, and Combined Edit.** Use selected text or the
+  supported whole-buffer and caret workflows. Each command defines whether it
+  appends, inserts, or replaces text and how it handles multiple regions.
+- **Ask.** Hold a conversation about the active buffer in a separate Markdown
+  panel. Switch buffers for follow-up context, collapse and reopen the panel,
+  change the model between answers, or close the conversation explicitly.
+- **Prompt input and response alternatives.** Recall and edit recent prompts
+  within their window or buffer scope. Sample multiple responses for writing
+  commands and choose or cycle through them at their insertion point.
+- **Concurrent work.** Run independent requests within or across buffers and
+  cancel selected tasks from the current window. Track target regions through
+  intervening edits. Show progress, timeouts, errors, and model/routing status.
+- **Editor integration.** Use the command palette and Preferences menu,
+  customize opt-in shortcuts, control persistent status labels, and recover
+  invalid settings from the settings editor.
+
+## Models, providers, and tools
+
+- **Chat Completions over HTTPS.** Supply a compatible endpoint and credential.
+  Configure prompts, model parameters, connection settings, timeouts, and
+  optional JSON formatting and templates with base, command, and alternate
+  profiles. Select a model for a buffer or window and set per-model thinking
+  preferences.
+- **Provider model discovery.** Opt into a supported connection per window.
+  Discover and filter chat/text models, cache catalog metadata, and keep
+  credentials and inference profiles in local configuration.
+- **Optional tools.** Define HTTP JSON functions and discover MCP tools from
+  configured stdio or Streamable HTTP servers. Tool selection comes from
+  configured server names and tool patterns. Once selected, tools can run
+  automatically in a bounded conversation with the model.
+- **State and diagnostics.** Persist model and sampling preferences in a
+  disposable local cache, persist thinking and status preferences in user
+  settings, and report diagnostics in the Sublime console or an optional file.
+  Active conversations and generated alternatives have an editor-session
+  lifetime.
+
+## Installation, upgrades, and delivery
+
+- Target Sublime Text build 4213+ with the Python 3.14 plugin host, with
+  additional external Python dependencies for MCP. Windows compatibility
+  measures are present. Native Windows behavior remains untested.
+- Support Package Control and direct archive installation. Reload plugin
+  runtime modules on upgrade, clean up in-flight work, and show packaged
+  release notes once per installed version.
+- Build versioned archives and full release notes, and publish a public
+  website and Package Control manifests from a separately selected release
+  archive. Publication and catalog acceptance depend on the distribution
+  process and are separate from the presence of this tooling.
 
 ## Outside current product scope
 
 - Hosting models or providing provider accounts, credentials, or usage billing.
-- Automatic collection of project files and streaming model output.
+- Automatic project or workspace indexing, streaming model output, and a
+  native multimodal chat interface.
+- Native Responses, Anthropic Messages, and provider-native inference APIs
+  outside the Chat Completions request path. The payload uses legacy
+  `max_tokens` and does not forward arbitrary provider parameters, such as
+  `max_completion_tokens`, `top_p`, or frequency and presence penalties.
+- Interactive OAuth for inference or MCP, legacy MCP SSE transport, and
+  per-call tool approval prompts.
 - Guaranteeing compatibility with every provider, model, or MCP server. Reports
   should identify the affected combination.
