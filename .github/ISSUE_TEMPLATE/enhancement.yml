@@ -1,0 +1,24 @@
+name: Enhancement
+description: Improve an existing GAI workflow.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Existing workflow
+      description: Identify the command, setting, or workflow and describe the friction.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: Proposed improvement
+      description: Describe the desired behavior and what should stay compatible for existing users.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable checks for the improvement.
+    validations:
+      required: true
