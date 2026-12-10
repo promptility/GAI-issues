@@ -1,6 +1,6 @@
 # Use cases
 
-These scenarios describe GAI v1.2.1. Model-dependent scenarios assume a
+These scenarios describe the [development snapshot](../../SCOPE.md). Model-dependent scenarios assume a
 configured Chat Completions endpoint that supports the options being exercised.
 Installation and provider setup are covered by the
 [public guides](https://promptility.github.io/GAI-pages-pub/).
@@ -14,6 +14,7 @@ Installation and provider setup are covered by the
 | UC-03 Revise in place | Run **GAI: Edit ...** on several regions. Clear all selections and run it again with only carets. | Each selected region is replaced by default. The caret-only request edits the entire buffer once, with one undoable replacement. |
 | UC-04 Combine related passages | Select several passages, add an empty caret after them, and run **GAI: Combined Edit ...**. | The passages are sent together in buffer order. One answer appears at the final caret and the sources remain intact. |
 | UC-05 Recall a long prompt | Reopen Edit, Combined Edit, Instruct, or Ask. Navigate recent prompts with arrows or Tab, edit the recalled text, and submit with Enter. | The appropriate window or buffer history appears. Long text has a wrapped preview and is submitted in full. Recalling alone sends nothing. |
+| UC-21 Keep a reusable prompt | Run **GAI: Pin Recent Prompt ...** and select a submitted prompt. Restart Sublime, open a different window or buffer, and recall it through Edit, Combined Edit, Instruct, or Ask. Use **GAI: Unpin Prompt ...** to remove it. | The pin appears before recent prompts and fills editable input. Unpinning removes it from the shared list. Its ordinary recent entry remains wherever it is still in history. |
 
 See [F001 Writing and prompt input](../features/F001-editor-workflows.md).
 
@@ -52,15 +53,16 @@ See [F002 Provider profiles and model selection](../features/F002-model-and-tool
 | UC-16 Customize the keymap | Edit the personal keymap example and enable it. Change the example and run Enable or Disable against an active file that differs. | The example is inactive until installed. A differing active keymap requires confirmation and a backup. Cancelling leaves it intact. |
 | UC-17 Control status and inspect failures | Toggle status information and run a command. Repeat with full suppression. Exercise an incomplete response or a tool failure and inspect logs. | Informational labels can appear temporarily after a command, except with full suppression. Progress and errors remain visible. Incomplete answers preserve the target, and diagnostic detail is available separately. |
 
-See [F007 Settings recovery, keybindings, and status](../features/F007-settings-and-editor-integration.md)
+See [F007 Settings setup and recovery, keybindings, and status](../features/F007-settings-and-editor-integration.md)
 and [F008 Output formatting and diagnostics](../features/F008-output-formatting-and-diagnostics.md).
 
 ## Installation, upgrade, and publication
 
 | Scenario | Workflow | Expected result |
 |---|---|---|
-| UC-18 Start with a fresh installation | Use Package Control where GAI is available, or download and place the archive as GAI and satisfy its libraries. Open Settings and configure a provider. | The installed version displays its packaged release notes on normal load. Shortcuts stay opt-in. GAI commands appear after valid configuration, and requests need a compatible provider credential. |
+| UC-18 Start with a fresh installation | Install the archive and satisfy its libraries. Follow **GAI API Key Setup** to add an OpenRouter key in **GAI: Settings**, or enable and configure an alternate from the new User settings template. | Release notes and setup guidance appear. Saving a key for an enabled provider dismisses the setup tab. If a request later uses a starter provider with a missing key, the normal request status or Ask transcript explains what to fix. |
 | UC-19 Upgrade the installed package | Upgrade through Package Control or replace an earlier archive using the documented package disable/enable flow. Load the new version and check its settings and notes. | Runtime helpers reload, old tasks and conversations are cleaned up, and user configuration persists. The new version shows its notes once. |
+| UC-22 Reinstall the portable editor | In a closed Ubuntu development editor, run the installer against its existing portable directory. Compare the User files and pins with a backup. | The profile retains the same User file contents and permissions. Changed installed archives are backed up. A separate, empty profile starts with its own settings and release-note state. |
 | UC-20 Publish a selected release | Build the matching version tag, upload the release archive, select it in `website/release.json`, inspect a Pages preview, and explicitly publish. | The site and both manifests advertise the selected release. The custom repository checksum matches the archive, and an optional catalog mirror must serve identical bytes. The development version can be newer. |
 
 See [F009 Installation, upgrades, and release delivery](../features/F009-installation-and-release-delivery.md).

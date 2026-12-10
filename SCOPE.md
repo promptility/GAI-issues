@@ -1,8 +1,8 @@
 # Scope
 
-This scope describes GAI v1.2.1 (source commit `a6e700e`). It covers what the
-Sublime Text plugin and its distribution tooling currently implement. See the
-[functional requirements](docs/requirements/functional.md) for observable
+This scope describes the GAI development snapshot at source commit `99efe38`,
+based on `v1.2.2`. It covers the Sublime Text plugin and its distribution
+tooling. See the [functional requirements](docs/requirements/functional.md) for observable
 behavior and the [non-functional requirements](docs/requirements/non-functional.md)
 for verification, compatibility, and operational constraints.
 
@@ -15,8 +15,10 @@ for verification, compatibility, and operational constraints.
   panel. Switch buffers for follow-up context, collapse and reopen the panel,
   change the model between answers, or close the conversation explicitly.
 - **Prompt input and response alternatives.** Recall and edit recent prompts
-  within their window or buffer scope. Sample multiple responses for writing
-  commands and choose or cycle through them at their insertion point.
+  within their window or buffer scope. Pin and unpin recent prompts for reuse
+  across buffers, windows, and editor sessions in Edit, Combined Edit,
+  Instruct, and Ask. Sample multiple writing responses and choose or cycle
+  through them at their insertion point.
 - **Concurrent work.** Run independent requests within or across buffers and
   cancel selected tasks from the current window. Track target regions through
   intervening edits. Show progress, timeouts, errors, and model/routing status.
@@ -27,6 +29,9 @@ for verification, compatibility, and operational constraints.
 ## Models, providers, and tools
 
 - **Chat Completions over HTTPS.** Supply a compatible endpoint and credential.
+  OpenRouter is the active starter profile. New User settings include commented
+  OpenAI, Google Gemini, and Vercel AI Gateway profiles. Startup guidance links
+  to the OpenRouter key page and public configuration docs when setup is needed.
   Configure prompts, model parameters, connection settings, timeouts, and
   optional JSON formatting and templates with base, command, and alternate
   profiles. Select a model for a buffer or window and set per-model thinking
@@ -52,6 +57,10 @@ for verification, compatibility, and operational constraints.
 - Support Package Control and direct archive installation. Reload plugin
   runtime modules on upgrade, clean up in-flight work, and show packaged
   release notes once per installed version.
+- Update or reinstall the isolated Ubuntu development editor into the same
+  portable profile while preserving existing User settings and pinned prompts.
+  The installer backs up replaced archives and keeps the profile's `Data/`
+  separate from the editor files being extracted.
 - Build versioned archives and full release notes, and publish a public
   website and Package Control manifests from a separately selected release
   archive. Publication and catalog acceptance depend on the distribution
@@ -60,6 +69,7 @@ for verification, compatibility, and operational constraints.
 ## Outside current product scope
 
 - Hosting models or providing provider accounts, credentials, or usage billing.
+- Synchronizing pinned prompts or User settings across installations or machines.
 - Automatic project or workspace indexing, streaming model output, and a
   native multimodal chat interface.
 - Native Responses, Anthropic Messages, and provider-native inference APIs

@@ -1,6 +1,7 @@
 # F003 — Ask conversations
 
-**Status** · Implemented in v1.2.1.
+**Status** · Ask conversations released. Shared pins in the Ask palette are
+implemented in the [development snapshot](../../SCOPE.md).
 
 **GAI: Ask ...** opens a window-scoped conversation using selected text joined
 in buffer order, or the entire buffer when there is no selected text. The
@@ -13,9 +14,10 @@ renderer is missing, the source answer remains readable.
 - Initial questions and follow-ups use the active source buffer. Continue a
   conversation after switching files and verify the next request includes
   current context and the preceding questions and answers.
-- The Ask palette recalls up to nine unique questions from the current
-  buffer. Recalling a question does not submit it. The recent list remains
-  after an explicit conversation close.
+- The Ask palette recalls up to nine unique recent questions from the current
+  buffer, with [shared pins](F001-editor-workflows.md) shown first. Recalled
+  questions and pins remain editable until submission. Local recent questions
+  remain after an explicit conversation close.
 - **GAI: Change Ask Model ...** offers the base Question profile and applicable
   alternatives between answers. A newly selected profile applies to subsequent
   calls with the conversation intact. Cancelling keeps the current profile.
@@ -32,9 +34,11 @@ renderer is missing, the source answer remains readable.
 
 [Ask and task requirements](../requirements/functional.md#ask-conversations-and-task-controls)
 · FR-003, FR-011, FR-014, FR-015, FR-016, FR-017, FR-019.
+[Prompt pinning](../requirements/functional.md#editor-commands-and-prompt-input)
+· FR-039.
 [Quality requirements](../requirements/non-functional.md)
 · NFR-006, NFR-010, NFR-015.
 
 **Implementation evidence.** GAI source `gai/questions.py` and
 `gai/markdown_view.py`. See `tests/test_questions.py` and
-`tests/test_markdown_view.py` in the plugin repository.
+`tests/test_markdown_view.py` and `tests/test_pinned_prompts.py` in the plugin repository.

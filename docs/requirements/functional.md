@@ -1,7 +1,8 @@
 # Functional requirements
 
-These requirements describe GAI v1.2.1 (source commit `a6e700e`). Source and
-test paths below refer to the GAI plugin repository.
+These requirements describe the development snapshot at source commit
+`99efe38`, based on `v1.2.2`. Source and test paths refer to the GAI plugin
+repository.
 
 ## Editor commands and prompt input
 
@@ -12,7 +13,8 @@ test paths below refer to the GAI plugin repository.
 | FR-009 | **GAI: Combined Edit ...** sends non-empty selections in buffer order, joined with blank lines, using the Edit profile and history. It always preserves source text and appends one answer after the final region. A final empty caret may specify the output point. At least one non-empty selection is required, and earlier empty regions are rejected. |
 | FR-010 | A batch snapshots all source text before output changes the buffer and uses one resolved configuration. Its requests complete independently and their target regions track intervening edits. |
 | FR-011 | Edit and Combined Edit share recent instructions within a window. Instruct has a separate window history. Ask history belongs to the source buffer. Each stores up to nine distinct submitted prompts, newest first. Recall remains editable and submits only on Enter. |
-| FR-012 | Up/Down and Tab/Shift+Tab navigate recent prompts. Navigating back past the first item with Up restores the draft. Long prompt previews show up to three wrapped lines, with an ellipsis for omitted text. The complete instruction is submitted. |
+| FR-012 | Up/Down and Tab/Shift+Tab navigate pinned and recent prompts. Navigating back past the first item with Up restores the draft. Long prompt previews show up to three wrapped lines, with an ellipsis for omitted text. The complete instruction is submitted. |
+| FR-039 | **GAI: Pin Recent Prompt ...** takes a submitted prompt from the current window's Edit, Combined Edit, or Instruct history or the current buffer's Ask history. Pins appear before recent entries in each of those command palettes across buffers, windows, and sessions in the same profile. A prompt also in recent history appears once. Recalling a pin fills editable input and uses the normal Enter-to-submit behavior. **GAI: Unpin Prompt ...** removes the shared pin and preserves the underlying recent history. |
 | FR-013 | GAI quick panels support selection and cancellation, with page navigation commands bound in the keymap example. `quick_panel_page_size` accepts 1–100 and defaults to 10. |
 | FR-014 | The palette exposes the supported editor workflows. The registered Write, Complete, and Whiten generators have separate configuration sections and remain callable as Sublime commands without shipped palette entries. `gai_question` remains an alias for **GAI: Ask ...**. |
 
@@ -20,7 +22,8 @@ test paths below refer to the GAI plugin repository.
 `gai/core.py`, `gai/instruction.py`, `gai/quick_panel.py`.
 See `tests/test_buffer_context.py`, `tests/test_multi_selection.py`,
 `tests/test_instruct.py`, `tests/test_edit_history.py`,
-`tests/test_instruction_preview.py`, and `tests/test_command_interfaces.py`.
+`tests/test_instruction_preview.py`, `tests/test_pinned_prompts.py`, and
+`tests/test_command_interfaces.py`.
 
 ## Ask conversations and task controls
 
@@ -43,8 +46,10 @@ See `tests/test_buffer_context.py`, `tests/test_multi_selection.py`,
 | ID | Implemented behavior |
 |---|---|
 | FR-007 | **GAI: Settings** and **Preferences: GAI Settings** open shipped defaults and editable user settings. The user file is a Sublime JSON object, with comments and trailing commas supported. At startup or after settings changes, unreadable or invalid settings trigger recovery with a console diagnostic, cancellation of pending requests, and **GAI: Settings** as the only GAI palette entry. Saving valid settings restores normal commands and reports recovery. |
+| FR-040 | Ship OpenRouter as the only active provider. The template for a new User settings file includes commented OpenAI, Google Gemini, and Vercel AI Gateway alternates with key placeholders. Users can uncomment a profile, supply its key, and select it or set `alternates.default`. Existing User settings retain their contents. |
+| FR-041 | Show a read-only **GAI API Key Setup** tab when valid startup settings leave the OpenRouter base without a key and no enabled alternate has a configured credential. Explain where to save the key and link to the public configuration and provider guides. Saving a credential for the base or an enabled alternate dismisses the tab. A request against a starter provider with a missing key or shipped placeholder reports a provider-specific error before contacting the endpoint. A provider's rejection of a filled key follows normal request error handling. |
 | FR-020 | Resolve the base `oai` profile, the command section, and a flat named alternate. `__meta__` controls scalar priority and prompt concatenation. Without a priority override, the base wins colliding scalars in the base-to-command merge and the alternate wins them in the alternate merge. Command-specific alternate definitions can augment global presets. A named `alternates.default` selects a preset, an empty default selects the base, and an omitted default offers the model picker when alternatives exist. |
-| FR-021 | Use a user-supplied hostname, Chat Completions path, credential, and model or deployment. Send the system persona, configured prompt, command instruction where applicable, and text context with the configured temperature and legacy `max_tokens`. Support provider-specific auth headers and optional `open_ai_headers`. Settings strings are literal, with no environment-variable expansion. |
+| FR-021 | Use a configured hostname, Chat Completions path, credential, and model or deployment. Send the system persona, configured prompt, command instruction where applicable, and text context with the configured temperature and legacy `max_tokens`. Support provider-specific auth headers and optional `open_ai_headers`. Settings strings are literal, with no environment-variable expansion. |
 | FR-004 | **GAI: Select model ...** chooses the base profile, a named preset, or an available discovery model, then asks for buffer or window scope. Apply the selected model and connection and retain the normal prompt and tool merge rules. A buffer choice takes precedence over the window choice, including for clones. **GAI: Unset model ...** removes the requested scope and restores the next applicable choice or configured default/picker. Cancelling either picker leaves the current choice in place. |
 | FR-022 | Restore model selections from Sublime's local cache using file identities or restored session identities. Saving an unsaved buffer carries its choice to the file identity. Removing a preset or encountering missing or invalid cache data falls back to available choices. The legacy buffer-only `gai_set_buffer_model` command remains callable by custom bindings. |
 | FR-023 | **GAI: Enable provider models ...** opts the current window into a configured, credentialed connection. Discovery adapters cover OpenRouter, Vercel AI Gateway, Requesty, Portkey, Azure / Foundry, Bedrock Mantle, Vertex AI, and Gemini. Filter models explicitly marked unsuitable for chat/text, retain applicable manual presets, and build inference profiles using local connection settings. **GAI: Disable provider models** restores the normal model choices for that window. |
@@ -53,12 +58,12 @@ See `tests/test_buffer_context.py`, `tests/test_multi_selection.py`,
 | FR-026 | Support provider-formatted output via `response_format`. The format is sent directly without tools, or in a final request after the tool phase. `response_encoding` optionally renders JSON objects using Jinja2 or a trusted legacy Python f-string template. Invalid JSON, a missing library, or a template error falls back to raw output. Parsed arrays and scalars are serialized as JSON text. Only final answer content is used for text output. |
 | FR-027 | Show effective model, provider, and sampling state in the buffer status bar, with a separate label for the current Ask model. **GAI: Toggle status information** saves visibility to user settings. Hidden labels can reappear temporarily on GAI commands. `fully_disabled` suppresses those labels, including temporary reveals, while progress and errors still appear. |
 
-**Source and checks.** `GAI.sublime-settings`, `CONFIGURATION.md`,
+**Source and checks.** `GAI.sublime-settings`, `examples/user.sublime-settings`, `CONFIGURATION.md`,
 `plugin.py`, `gai/config.py`, `gai/validate_config.py`,
 `gai/buffer_models.py`, `gai/model_choice_cache.py`,
 `gai/provider_catalog.py`, `gai/provider_models.py`, `gai/thinking.py`,
 `gai/status_information.py`, and `gai/async_worker.py`. See the
-corresponding suites in `tests/`, including `test_plugin_loading.py`,
+corresponding suites in `tests/`, including `test_plugin_loading.py`, `test_async_worker.py`,
 `test_validation_boundaries.py`, `test_http_transport.py`, and
 `test_response_boundaries.py`.
 
@@ -114,10 +119,12 @@ See `tests/test_multi_generation.py` and `tests/test_shortcuts.py`.
 |---|---|
 | FR-035 | Log to the Sublime console and optionally a configured file. Log readable model reasoning at INFO, and tool start, finish, transport, elapsed time, and outcome according to the configured level. DEBUG can include tool arguments, output, and tracebacks. Diagnostic text stays out of the generated answer. |
 | FR-036 | Support Package Control and direct installation of the GAI archive. The package declares its Python host and Sublime dependencies. On normal startup, show packaged release notes in a read-only tab once per installed version. Reload runtime helpers on upgrades and clean up pending work on unload. |
-| FR-037 | Build the standard package with its end-user README, installation guide, settings, keymap example, and release notes. Build push/workflow artifacts as configured. A matching version-tag build generates the full changelog from Git history and attaches the archive to the GitHub Release after checks. |
-| FR-038 | Select the Pages version independently of the development `VERSION`. After the tagged archive is uploaded manually, the website workflow can build a preview and publish it on a separate opt-in run. Render the installation site and selected help files with the issue tracker link. Generate schema 4 `repository.json` for custom installation and schema 3 `packages.json` for catalog integration using the selected version, date, compatibility, and download URL. |
+| FR-037 | Build the standard package with its end-user README, installation guide, settings template, keymap example, and release notes. Build push/workflow artifacts as configured. A matching version-tag build uses the available matching scope note and full Git changelog, and attaches the archive to the GitHub Release after checks. |
+| FR-038 | Select the Pages version independently of the development `VERSION`. The workflow can preview the uploaded tagged archive and publish it on an explicit run. Export the user guide and settings template, and generate schema 4 `repository.json` for custom installation and schema 3 `packages.json` for catalog integration using the selected archive. On publication, the workflow copies the selected release note to the issue tracker when a note is available and its destination is missing. |
+| FR-042 | Update or reinstall the isolated Ubuntu development editor into the same portable profile. Protect `sublime_text/Data/` during editor extraction, preserve existing User settings and pins, and back up changed installed archives. A separate fresh profile starts without the previous profile's settings, pins, or release-note acknowledgment. |
 
 **Source and checks.** `gai/log.py`, `gai/release_notes.py`, `plugin.py`,
 `package/`, `scripts/build_release.py`, `scripts/generate_release_notes.py`,
-`scripts/build_website.py`, and the release and publishing workflows in
-`.github/workflows/`. See `tests/test_release_notes.py` and `release-tests/`.
+`scripts/build_website.py`, `bench/tools/setup_sublime.py`, and the release and
+publishing workflows in `.github/workflows/`. See `tests/test_release_notes.py`
+and `release-tests/`, including `test_sublime_bench.py`.
