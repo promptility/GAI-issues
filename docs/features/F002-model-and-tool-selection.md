@@ -1,6 +1,7 @@
 # F002 — Provider profiles and model selection
 
-**Status** · Implemented in v1.2.1.
+**Status** · Model selection released. The starter profiles are implemented in
+the [development snapshot](../../SCOPE.md).
 
 A profile combines an OpenAI-compatible HTTPS connection with a model or
 deployment, prompts, response options, and optional [tools](F006-tool-execution.md).
@@ -11,6 +12,10 @@ alternates exist.
 
 ## Acceptance criteria
 
+- Fresh settings activate the OpenRouter base profile. The new User file
+  offers commented OpenAI, Google Gemini, and Vercel AI Gateway profiles.
+  Uncommenting a profile adds it to model selection. Supply its own key
+  before sending a request. Users can also name it in `alternates.default`.
 - **GAI: Select model ...** chooses a model or preset and then **This buffer**
   or **This window**. A buffer choice wins over a window choice. The selected
   connection and model apply with the normal prompt and tool merge rules.
@@ -37,12 +42,13 @@ alternates exist.
   profile behavior, and **Off** requests disabled thinking where supported.
 
 [Configuration and model requirements](../requirements/functional.md#configuration-models-and-output)
-· FR-004, FR-020, FR-021, FR-022, FR-023, FR-024, FR-025.
+· FR-004, FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-040.
 [Data handling](../requirements/non-functional.md#data-handling-and-diagnostics)
 · NFR-014, NFR-015.
 [Provider compatibility](../requirements/non-functional.md#compatibility-and-release-quality)
 · NFR-021.
 
-**Implementation evidence.** GAI source `gai/config.py`, `gai/buffer_models.py`,
+**Implementation evidence.** GAI source `examples/user.sublime-settings`,
+`GAI.sublime-settings`, `tests/test_plugin_loading.py`, `gai/config.py`, `gai/buffer_models.py`,
 `gai/model_choice_cache.py`, `gai/provider_catalog.py`, `gai/provider_models.py`,
 and `gai/thinking.py` and their corresponding test suites.
