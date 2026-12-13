@@ -1,7 +1,7 @@
 # Functional requirements
 
 These requirements describe the development snapshot at source commit
-`99efe38`, based on `v1.2.2`. Source and test paths refer to the GAI plugin
+`7404a7e`, based on `v1.2.2`. Source and test paths refer to the GAI plugin
 repository.
 
 ## Editor commands and prompt input
@@ -81,7 +81,7 @@ corresponding suites in `tests/`, including `test_plugin_loading.py`, `test_asyn
 | `tools`, `tool_use`, `mcp`, `mcp_use`, `max_tool_iterations` | Endpoint schemas, tool filtering, external interpreter and server definitions, server filtering, and tool round limit. MCP request and discovery timeouts default to five seconds each. |
 | `multi_generation.samples`, `multi_generation.mode`, `multi_generation.parallel_requests` | Shipped defaults are three samples, auto mode, and three parallel requests. Sampling still needs to be enabled for the buffer. |
 | `status_information.enabled`, `status_information.fully_disabled`, `status_information.command_seconds`, `quick_panel_page_size` | Persistent status labels, suppression, temporary reveal duration (eight seconds by default), and picker paging. |
-| `operation.log_level`, `operation.log_file` | Console verbosity (INFO in shipped settings) and optional additional file output. |
+| `operation.log_level`, `operation.log_file` | Console verbosity and optional additional file output. The shipped level and fallback are both `error`. |
 
 ## Multiple responses and keybindings
 
@@ -117,7 +117,7 @@ See `tests/test_multi_generation.py` and `tests/test_shortcuts.py`.
 
 | ID | Implemented behavior |
 |---|---|
-| FR-035 | Log to the Sublime console and optionally a configured file. Log readable model reasoning at INFO, and tool start, finish, transport, elapsed time, and outcome according to the configured level. DEBUG can include tool arguments, output, and tracebacks. Diagnostic text stays out of the generated answer. |
+| FR-035 | Log to the Sublime console and optionally a configured file. By default, emit errors and critical messages. Apply explicit User log levels to both outputs. Log readable model reasoning at INFO, and tool start, finish, transport, elapsed time, and outcome according to the configured level. DEBUG can include tool arguments, output, and tracebacks. Diagnostic text stays out of the generated answer. |
 | FR-036 | Support Package Control and direct installation of the GAI archive. The package declares its Python host and Sublime dependencies. On normal startup, show packaged release notes in a read-only tab once per installed version. Reload runtime helpers on upgrades and clean up pending work on unload. |
 | FR-037 | Build the standard package with its end-user README, installation guide, settings template, keymap example, and release notes. Build push/workflow artifacts as configured. A matching version-tag build uses the available matching scope note and full Git changelog, and attaches the archive to the GitHub Release after checks. |
 | FR-038 | Select the Pages version independently of the development `VERSION`. The workflow can preview the uploaded tagged archive and publish it on an explicit run. Export the user guide and settings template, and generate schema 4 `repository.json` for custom installation and schema 3 `packages.json` for catalog integration using the selected archive. On publication, the workflow copies the selected release note to the issue tracker when a note is available and its destination is missing. |

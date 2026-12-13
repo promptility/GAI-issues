@@ -25,7 +25,8 @@ also shows its active model.
   rejects a filled key, its HTTP error follows the normal request path. Writing
   commands show these failures in status. Ask shows them in status and its transcript.
 - A valid save, including an empty settings object if the user needs the
-  shipped defaults, restores command availability and logs recovery. A live
+  shipped defaults, restores command availability and confirms recovery in
+  the status bar. A live
   request still needs a usable provider and credential.
 - **GAI: Edit Keybindings ...** opens or creates an inactive personal example.
   **GAI: Enable keybindings ...** installs that example or the shipped one.

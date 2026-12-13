@@ -1,6 +1,6 @@
 # Scope
 
-This scope describes the GAI development snapshot at source commit `99efe38`,
+This scope describes the GAI development snapshot at source commit `7404a7e`,
 based on `v1.2.2`. It covers the Sublime Text plugin and its distribution
 tooling. See the [functional requirements](docs/requirements/functional.md) for observable
 behavior and the [non-functional requirements](docs/requirements/non-functional.md)
@@ -46,6 +46,7 @@ for verification, compatibility, and operational constraints.
 - **State and diagnostics.** Persist model and sampling preferences in a
   disposable local cache, persist thinking and status preferences in user
   settings, and report diagnostics in the Sublime console or an optional file.
+  Logging defaults to `error`, with more detail available through User settings.
   Active conversations and generated alternatives have an editor-session
   lifetime.
 

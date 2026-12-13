@@ -1,7 +1,7 @@
 # Non-functional requirements
 
 These requirements describe the development snapshot at source commit
-`99efe38`, based on `v1.2.2`. Verification references point to the GAI plugin
+`7404a7e`, based on `v1.2.2`. Verification references point to the GAI plugin
 source. Automated tests use Sublime stubs
 where appropriate. They cover logic and transport behavior and do not establish
 native editor, platform, or live-provider compatibility.
@@ -30,7 +30,7 @@ native editor, platform, or live-provider compatibility.
 | NFR-015 | Persist model identities and sampling preferences without generated text or credentials. Persist provider catalogs as model IDs and display metadata, without credentials or HTTP headers. Keep active Ask transcripts and response alternatives as runtime editor state. | Inspect `gai/model_choice_cache.py`, `gai/provider_models.py`, `gai/questions.py`, and `gai/multi_generation.py`. See the corresponding suites in `tests/`. |
 | NFR-025 | Keep explicitly pinned prompt text in local `Packages/User/GAI-pinned-prompts.json` and preserve the full text. Replace the file atomically. If the file cannot be read, keep local prompt recall available. Failed updates preserve the existing file. Treat the file as user data that may contain sensitive text. | Pin a long prompt and recall it from a fresh process. Test a malformed pin file and a failed write. See `tests/test_pinned_prompts.py`. |
 | NFR-016 | Dispatch only tool names advertised for the current request, reject invalid argument objects or colliding names, and cap tool iterations. A failed or cancelled MCP RPC closes the affected client instead of reusing an uncertain request socket. | See `tests/test_tool_dispatch.py`, `tests/test_response_boundaries.py`, `tests/test_mcp_tools.py`, and `tests/test_mcp_bridge.py`. |
-| NFR-017 | Give each console or file log line an aligned `GAI [LEVEL]` prefix, including multiline messages and tracebacks. Use interaction and call identifiers and elapsed time for tool events. Log readable reasoning at INFO, excluding it from inserted content. Treat logs as potentially sensitive because prompts, settings, arguments, and responses can appear in diagnostics. | See `tests/test_logging.py`, `tests/test_thinking.py`, and `tests/test_tool_dispatch.py`. |
+| NFR-017 | Give each console or file log line an aligned `GAI [LEVEL]` prefix, including multiline messages and tracebacks. Default to `error` before settings load and when the level is omitted. Use interaction and call identifiers and elapsed time for tool events. Log readable reasoning at INFO, excluding it from inserted content. Treat logs as potentially sensitive because prompts, settings, arguments, and responses can appear in diagnostics. | See `tests/test_logging.py`, `tests/test_plugin_loading.py`, `tests/test_thinking.py`, and `tests/test_tool_dispatch.py`. |
 | NFR-018 | Protect user work from destructive customization. Settings and shortcut edits belong in user files. Confirm and back up changes to differing managed keymaps, preserve independent User bindings, and decline to overwrite manually edited outputs when applying sampled alternatives. | See `tests/test_shortcuts.py` and `tests/test_multi_generation.py`. Exercise the confirmation flow in Sublime. |
 
 ## Compatibility and release quality

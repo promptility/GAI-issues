@@ -1,6 +1,7 @@
 # F008 — Output formatting and diagnostics
 
-**Status** · Implemented in v1.2.1.
+**Status** · Output formatting and diagnostics released. The `error` default
+is implemented in the [development snapshot](../../SCOPE.md).
 
 GAI uses the final answer as output. A profile can request a provider-supported
 format and optionally render a JSON object as text. Tool and model diagnostics
@@ -20,6 +21,9 @@ are available in the Sublime console and, if configured, a log file.
   reasoning and errors. Tool events include call and interaction identifiers,
   transport, elapsed time, and outcome. DEBUG can include arguments,
   responses, and tracebacks. These messages stay separate from editor output.
+- The shipped log level is `error`, including when `operation.log_level` is
+  omitted. An explicit User level controls the console and configured file.
+  Invalid settings still produce a console error in recovery mode.
 
 [Output and diagnostic requirements](../requirements/functional.md)
 · FR-026, FR-035. [Quality requirements](../requirements/non-functional.md)

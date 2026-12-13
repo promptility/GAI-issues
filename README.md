@@ -4,7 +4,7 @@ This repository tracks the direction of **GAI (General AI)**, a Sublime Text
 plugin that lets users choose how AI helps them write, revise, and understand
 text or code. GitHub Issues is where users report problems and propose
 improvements. The planning documents cover the GAI development snapshot at
-source commit `99efe38`, based on the `v1.2.2` tag. The release history records
+source commit `7404a7e`, based on the `v1.2.2` tag. The release history records
 tagged versions separately.
 
 - [Report a bug or propose an idea](https://github.com/promptility/GAI-issues/issues/new/choose)

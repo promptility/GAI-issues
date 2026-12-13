@@ -7,7 +7,7 @@ Users decide which command to run, where the result goes, and which model
 and optional tools can participate.
 
 This overview describes the [development snapshot](../../SCOPE.md) at source
-commit `99efe38`, based on `v1.2.2`. Start with the
+commit `7404a7e`, based on `v1.2.2`. Start with the
 [use cases](use-cases.md) for workflows or the [objectives](objectives.md) for
 what those workflows should achieve.
 
@@ -38,7 +38,8 @@ what those workflows should achieve.
    is intact. Ask keeps a Markdown transcript in its own panel. Follow-ups
    combine prior messages with fresh context, and collapsing the panel
    preserves the conversation. Profiles can request JSON and render its
-   fields as text. Diagnostics and readable reasoning go to logs.
+   fields as text. Logs show errors and critical messages by default. Users
+   can choose a more verbose level to see tool activity and readable reasoning.
 
 ## Where state lives
 
