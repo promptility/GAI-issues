@@ -8,6 +8,8 @@ builds, and public publication can occur on different dates.
 
 | Release | Tagged commit date | Scope added or changed |
 |---|---|---|
+| [v1.3.0](v1.3.0.md) | 2026-12-13 | Pinned prompts and simpler provider setup |
+| [v1.2.2](v1.2.2.md) | 2026-12-10 | Getting started and release documentation |
 | [v1.2.1](v1.2.1.md) | 2026-12-07 | Settings recovery, opt-in editable keymap, command namespace, shorter end-user guides, and two Package Control manifests. |
 | [v1.2.0](v1.2.0.md) | 2026-11-18 | Package Control-generated installation metadata, Windows no-console MCP launch, and isolated Sublime developer setup. |
 | [v1.1.0](v1.1.0.md) | 2026-11-13 | Opt-in shortcuts with settings-based definitions, public Pages, and a separately selected website release. |
